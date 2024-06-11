@@ -1,0 +1,7 @@
+{
+    "name": "servicios.firmadigital.bo",
+    "version": "1.0.0",
+    "description": "Firma Digital y Validación",
+    "url": "http://localhost:8080",
+    "sampleUrl": "http://localhost:8080"
+}
