@@ -1,0 +1,13 @@
+include:
+  - .gitlab/k8s-development.yml
+  # - .gitlab/k8s-testing.yml
+
+stages:
+  - prebuild
+  - build
+  - release
+  - deploy
+  - test
+  - sast
+  - dast
+  - setup
