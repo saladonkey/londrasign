@@ -25,7 +25,7 @@ Generar imagen de la aplicación:
     - export AWS_SECRET_ACCESS_KEY=$(grep -o '"AWS_SECRET_ACCESS_KEY":\ *"[^"]*"' harbor.json | grep -o '"[^"]*"$' | sed -e 's/^"//' -e 's/"$//')
     - export S3_BUCKET=$(grep -o '"S3_BUCKET":\ *"[^"]*"' harbor.json | grep -o '"[^"]*"$' | sed -e 's/^"//' -e 's/"$//')
     - rm harbor.json
-    - /kaniko/executor --context . --target=$NAMESPACE --dockerfile ./dockerfile --build-arg CI_COMMIT_SHORT_SHA=$CI_COMMIT_SHORT_SHA --build-arg CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME --build-arg CI_COMMIT_MESSAGE="$CI_COMMIT_MESSAGE" --destination $IR_REPO_URL:$NAMESPACE --destination $IR_REPO_URL:$CI_COMMIT_SHORT_SHA --cache --cache-repo=$IR_REPO_URL/kaniko-cache --cache-ttl=48h --cache-dir=/workspace --skip-unused-stages
+    - /kaniko/executor --context . --target=$NAMESPACE --dockerfile ./Dockerfile --build-arg CI_COMMIT_SHORT_SHA=$CI_COMMIT_SHORT_SHA --build-arg CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME --build-arg CI_COMMIT_MESSAGE="$CI_COMMIT_MESSAGE" --destination $IR_REPO_URL:$NAMESPACE --destination $IR_REPO_URL:$CI_COMMIT_SHORT_SHA --cache --cache-repo=$IR_REPO_URL/kaniko-cache --cache-ttl=48h --cache-dir=/workspace --skip-unused-stages
 
 Desplegar la aplicación en ArgoCD:
   image: alpine:latest
