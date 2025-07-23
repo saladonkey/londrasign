@@ -1,28 +1,33 @@
-Generar imagen de la aplicación:
-  image: hub.agcs.agetic.gob.bo/kaniko/executor:v1.23.1-debug
+Generar Changelog y Tag:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
   stage: release
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /develop/
-      when: on_success
-      allow_failure: false
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_COMMIT_AUTHOR !~ /adas-cli\[bot\]/'
   tags:
-    - kt7
+    - runner-k8s-dev
   script:
-    - sh /scripts/s1.sh -p correspondencia -e development-londra  -P $CI_PROJECT_NAME -T development-londra -D
+    - /adas/adas-cli ci release changelog --motor git-chglog --mode java --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME
 
-Desplegar la aplicación en ArgoCD:
-  image: hub.agcs.agetic.gob.bo/kaniko/alpine:3.20.1
-  stage: deploy
-  dependencies:
-    - Generar imagen de la aplicación
-  needs:
-    - job: Generar imagen de la aplicación
-      artifacts: false
+Generar release minor:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: release
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /develop/
-      when: on_success
-      allow_failure: false
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_COMMIT_AUTHOR !~ /adas-cli\[bot\]/'
+      when: manual
+      allow_failure: true
   tags:
-    - kt7
+    - runner-k8s-dev
   script:
-    - sh /scripts/d1.sh -p correspondencia -e development-londra  -P $CI_PROJECT_NAME -D
+    - /adas/adas-cli ci release changelog --motor git-chglog --mode java --change-to minor --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME
+
+Generar release patch:
+  image: hub.agcs.agetic.gob.bo/dockerhub-proxy/alpine:3.22.0
+  stage: release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_COMMIT_AUTHOR !~ /adas-cli\[bot\]/'
+      when: manual
+      allow_failure: true
+  tags:
+    - runner-k8s-dev
+  script:
+    - /adas/adas-cli ci release changelog --motor git-chglog --mode java --change-to patch --group correspondencia --environment dev-londra --project $CI_PROJECT_NAME
