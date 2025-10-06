@@ -4,7 +4,6 @@ services:
     restart: unless-stopped
     build:
       dockerfile: Dockerfile
-      target: production
     ports:
       - '5637:8080'
     deploy:

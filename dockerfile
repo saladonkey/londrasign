@@ -1,4 +1,4 @@
-FROM hub.agcs.agetic.gob.bo/dockerhub-proxy/library/maven:3.8.6-openjdk-11 as build
+FROM maven:3.8.6-openjdk-11 as build
 WORKDIR /app
 COPY . .
 RUN mvn clean
