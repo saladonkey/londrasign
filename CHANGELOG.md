@@ -18,4 +18,4 @@ Todas las modificaciones relevantes de este proyecto se documentarán en este ar
 ### Seguridad
 - N/D (primera versión).
 
-[1.0.0]: https://tu-repo-url/releases/tag/v1.0.0
+[1.0.0]: https://gitlab.softwarelibre.gob.bo/agetic/correspondencia/correspondencia-firma/-/releases/1.0.0
