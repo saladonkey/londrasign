@@ -1,0 +1,21 @@
+# Changelog
+Todas las modificaciones relevantes de este proyecto se documentarán en este archivo.
+
+## [1.0.0] - 2025-10-28
+### Añadido
+- Publicación inicial.
+- Funcionalidades principales:
+  - Validador de Firma digital de archivos pdf
+- Documentación:
+  - [Instalación y Configuración](INSTALL.md)
+
+### Corregido
+- N/D (primera versión).
+
+### Cambiado
+- N/D (primera versión).
+
+### Seguridad
+- N/D (primera versión).
+
+[1.0.0]: https://tu-repo-url/releases/tag/v1.0.0
